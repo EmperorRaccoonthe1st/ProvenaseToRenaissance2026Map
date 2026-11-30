@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="ItalyMap Paintbrush Icon">
+  <defs>
+    <clipPath id="bristle-clip">
+      <path d="M -70 -16.5 C -96 -26, -138 -25, -184 0 C -138 25, -96 26, -70 16.5 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Full-bleed opaque warm ivory ground for clean iOS squircle & maskable clipping -->
+  <rect x="0" y="0" width="512" height="512" fill="#FAF6EE"/>
+
+  <!-- Subtle inset editorial parchment mat -->
+  <rect x="52" y="52" width="408" height="408" rx="56" fill="#F3ECE0" stroke="#DDD2C0" stroke-width="4"/>
+
+  <!-- Graceful lapis paint dab below tip -->
+  <path d="M 124 394 C 146 414, 186 416, 222 396 C 188 403, 156 398, 134 385 C 127 381, 118 388, 124 394 Z" fill="#265394"/>
+
+  <!-- Diagonal artist paintbrush centered inside maskable safe zone -->
+  <g transform="translate(256, 250) rotate(-45)">
+    <!-- Crimson tapered handle -->
+    <path d="M -24 -16 C 32 -21, 112 -15, 178 -7 A 7 7 0 0 1 178 7 C 112 15, 32 21, -24 16 Z" fill="#8E1F3B"/>
+    <!-- Upper crimson highlight facet -->
+    <path d="M -24 -14 C 32 -18, 112 -12, 178 -5.5 L 178 -1.5 C 112 -5, 32 -8, -24 -6 Z" fill="#A8294A"/>
+
+    <!-- Antique gold ferrule band -->
+    <rect x="-70" y="-17.5" width="48" height="35" rx="3" fill="#D4A024" stroke="#B6841D" stroke-width="2"/>
+    <rect x="-69" y="5" width="46" height="11.5" rx="2" fill="#B6841D"/>
+    <rect x="-65" y="-13" width="38" height="4.5" rx="2" fill="#FAF6EE" fill-opacity="0.65"/>
+    <line x1="-54" y1="-16.5" x2="-54" y2="16.5" stroke="#B6841D" stroke-width="2"/>
+    <line x1="-38" y1="-16.5" x2="-38" y2="16.5" stroke="#B6841D" stroke-width="2"/>
+
+    <!-- Bristles in deep ink with lapis paint-dipped tip -->
+    <path d="M -70 -16.5 C -96 -26, -138 -25, -184 0 C -138 25, -96 26, -70 16.5 Z" fill="#241E1A"/>
+    <g clip-path="url(#bristle-clip)">
+      <path d="M -112 -28 C -105 -10, -118 8, -108 28 L -190 28 L -190 -28 Z" fill="#265394"/>
+      <path d="M -82 -14 C -112 -20, -142 -17, -172 -4 C -140 -10, -112 -11, -82 -8 Z" fill="#FAF6EE" fill-opacity="0.22"/>
+    </g>
+  </g>
+</svg>

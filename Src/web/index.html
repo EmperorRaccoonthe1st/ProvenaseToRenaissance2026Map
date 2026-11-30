@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#FAF6EE">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="ItalyMap">
+  <title>ItalyMap — SCAD Lacoste &amp; Florence</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
+  <link rel="stylesheet" href="./vendor/maplibre-gl.css">
+  <link rel="stylesheet" href="./styles/tokens.css">
+  <link rel="stylesheet" href="./styles/shell.css">
+  <link rel="stylesheet" href="./styles/editorial.css">
+</head>
+<body>
+  <main id="map" aria-label="Interactive Itinerary Map"></main>
+
+  <!-- Top-Left Contextual Scope / Day Pill & Quick Returns -->
+  <div class="hud-top-left">
+    <button type="button" id="day-pill" class="day-pill" aria-expanded="false" aria-controls="day-overview-sheet">
+      <span id="day-pill-text">Entire Trip &middot; 16 Days</span>
+      <span class="day-pill-caret" aria-hidden="true">&#9662;</span>
+    </button>
+    <button type="button" id="back-overview-btn" class="action-pill hidden">&larr; Travel Overview</button>
+    <button type="button" id="reset-view-btn" class="action-pill hidden">Reset View</button>
+    <button type="button" id="open-details-btn" class="action-pill hidden">View Details</button>
+  </div>
+
+  <!-- Top-Right Controls: Filter, Search, Settings, Zoom -->
+  <div id="hud-top-right" class="hud-top-right">
+    <button type="button" id="filter-btn" class="icon-circle-btn" aria-label="Filter map" title="Filter" aria-expanded="false" aria-controls="filter-popover">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+      </svg>
+      <span id="filter-count" class="filter-badge hidden">0</span>
+    </button>
+
+    <div class="search-pill">
+      <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7.5"></circle>
+        <path d="M20.5 20.5 16.5 16.5"></path>
+      </svg>
+      <input type="search" id="search-input" class="search-input" role="combobox" aria-autocomplete="list" aria-expanded="false" placeholder="Search events, artworks, media&hellip;" autocomplete="off" aria-label="Search events, artworks, and media" aria-controls="search-dropdown">
+      <button type="button" id="search-clear-btn" class="clear-btn hidden" aria-label="Clear search">&times;</button>
+    </div>
+
+    <button type="button" id="settings-btn" class="icon-circle-btn" aria-label="Settings" title="Settings" aria-expanded="false" aria-controls="settings-popover">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"></path>
+      </svg>
+    </button>
+
+    <div class="zoom-pill" role="group" aria-label="Map zoom controls">
+      <button type="button" id="zoom-in-btn" class="zoom-btn" aria-label="Zoom in" title="Zoom in">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7.5"></circle>
+          <path d="M20.5 20.5 16.5 16.5"></path>
+          <path d="M11 8v6"></path>
+          <path d="M8 11h6"></path>
+        </svg>
+      </button>
+      <button type="button" id="zoom-out-btn" class="zoom-btn" aria-label="Zoom out" title="Zoom out">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7.5"></circle>
+          <path d="M20.5 20.5 16.5 16.5"></path>
+          <path d="M8 11h6"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Bottom Connected 16-Day Timeline & Scope Buttons -->
+  <nav class="hud-bottom-bar" aria-label="Trip timeline">
+    <div id="section-subpill" class="section-subpill hidden" role="tablist" aria-label="Section switcher">
+      <button type="button" class="subpill-btn" data-sec="lacoste" role="tab" aria-selected="false">Lacoste</button>
+      <button type="button" class="subpill-btn active" data-sec="florence" role="tab" aria-selected="true">Florence</button>
+    </div>
+    <div id="timeline-dock" class="timeline-dock"></div>
+  </nav>
+
+  <!-- Popovers, Hover Cards & Overlays -->
+  <div id="day-overview-sheet" class="day-overview-sheet hidden" role="dialog" aria-label="Day overview"></div>
+  <div id="filter-popover" class="popover-sheet filter-popover hidden" role="dialog" aria-label="Filter map"></div>
+  <div id="search-dropdown" class="popover-sheet search-dropdown hidden" role="listbox" aria-label="Search results"></div>
+  <div id="settings-popover" class="popover-sheet settings-popover hidden" role="dialog" aria-label="Settings"></div>
+
+  <div id="hover-card" class="hover-card hidden" role="status" aria-live="polite"></div>
+  <div id="route-hover-card" class="route-hover-card hidden" role="status" aria-live="polite"></div>
+  <div id="mobile-tap-card" class="mobile-tap-card hidden" role="region" aria-label="Selected map item"></div>
+
+  <div id="overlay-scrim" class="overlay-scrim hidden"></div>
+  <div id="event-overlay" class="event-overlay-pill hidden" role="dialog" aria-modal="true" aria-label="Event details"></div>
+  <div id="floating-artwork-hover" class="artwork-card floating-artwork hidden" role="tooltip"></div>
+
+  <script src="./vendor/maplibre-gl.js"></script>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

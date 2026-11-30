@@ -1,0 +1,15 @@
+.DS_Store
+__pycache__/
+*.pyc
+*.log
+
+# Compiled macOS app bundle (generated locally by Src/scripts/build_app.py)
+Dist/
+
+# Raw source documents, screenshots, and local planning notes
+Resources/
+CommandCenter/
+
+# Historical exploration prototypes and local routing cache
+Src/prototypes/
+Src/data/_osrm_cache.json
